@@ -22,6 +22,39 @@ async function rollDice(){
 
 }
 
+async function getRandomBlock(){
+
+    let random = Math.random();
+    
+    let result = "";
+
+    switch(true){
+
+        case random < 0.33:
+            
+            result = "RETA";
+
+            break;
+
+        case random < 0.66:
+
+            result = "CURVA";
+
+            break;
+        
+        default:
+
+            result = "CONFRONTO";
+
+            break;
+
+    }
+
+    return result;
+
+
+}
+
 async function playRaceEngine(character1, character2){
 
     for(let round = 1; round <= 5; round++){
@@ -29,6 +62,10 @@ async function playRaceEngine(character1, character2){
             console.log(` 🏁 Rodada ${round} `);
 
             //sortear bloco
+
+            let block = getRandomBlock();
+
+            console.log(`Bloco: ${block}`);
 
     }
 
