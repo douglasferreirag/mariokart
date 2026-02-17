@@ -82,6 +82,25 @@ async function playRaceEngine(character1, character2){
     let TotalTestSkill2 = 0;
 
 
+    if(block === "RETA"){
+
+        totalTestSkill1 = diceResult1 + character1.VELOCIDADE;
+
+        totalTestSkill2 = diceResult2 + character1.VELOCIDADE;
+
+    }
+    if(block === "CURVA"){
+
+        totalTestSkill1 = diceResult1 + character1.MANOBRABILIDADE;
+        
+        totalTestSkill2 = diceResult2 + character1.MANOBRABILIDADE;
+
+    }
+    if(block === "CONFRONTO"){
+
+       
+    }
+
     
 
 }
