@@ -57,7 +57,8 @@ async function getRandomBlock(){
 
 async function logRollResult(characterName,block, diceResult, atrribute ){
 
-     console.log(`${characterName} 🎲 rolou um dado de  ${block} ${diceResult}`)
+     console.log(`${characterName} 🎲 rolou um dado de  ${block} ${diceResult}
+    + ${atrribute} = ${diceResult + atrribute}`);
 
 }
 
@@ -69,56 +70,60 @@ async function playRaceEngine(character1, character2){
 
             //sortear bloco
 
-            let block = getRandomBlock();
+            let block = await getRandomBlock();
 
             console.log(`Bloco: ${block}`);
 
-    }
+            
+            // Rolar os dados
 
-    // Rolar os dados
+            let diceResult1 = await rollDice();
+            
+            let diceResult2 = await rollDice();
 
-    let diceResult1 = await rollDice();
-    
-    let diceResult2 = await rollDice();
+            // teste de habilidade
 
-    // teste de habilidade
+            let totalTestSkill1 = 0;
 
-    let totalTestSkill1 = 0;
-
-    let TotalTestSkill2 = 0;
+            let TotalTestSkill2 = 0;
 
 
-    if(block === "RETA"){
+            if(block === "RETA"){
 
-        totalTestSkill1 = diceResult1 + character1.VELOCIDADE;
+                totalTestSkill1 = diceResult1 + character1.VELOCIDADE;
 
-        totalTestSkill2 = diceResult2 + character1.VELOCIDADE;
+                totalTestSkill2 = diceResult2 + character1.VELOCIDADE;
 
-        await logRollResult(character1.NOME,"VELOCIDADE", diceResult1,character1.VELOCIDADE );
+                await logRollResult(character1.NOME,"VELOCIDADE", diceResult1,character1.VELOCIDADE );
 
-        await logRollResult(character2.NOME,"VELOCIDADE", diceResult2,character2.VELOCIDADE );
+                await logRollResult(character2.NOME,"VELOCIDADE", diceResult2,character2.VELOCIDADE );
 
-    }
-    if(block === "CURVA"){
+            }
+            if(block === "CURVA"){
 
-        totalTestSkill1 = diceResult1 + character1.MANOBRABILIDADE;
+                totalTestSkill1 = diceResult1 + character1.MANOBRABILIDADE;
+                
+                totalTestSkill2 = diceResult2 + character2.MANOBRABILIDADE;
+
+                await logRollResult(character1.NOME,"MANOBRABILIDADE", diceResult1,character1.MANOBRABILIDADE );
+
+                await logRollResult(character2.NOME,"MANOBRABILIDADE", diceResult2,character2.MANOBRABILIDADE );
+
+
+            }
+            if(block === "CONFRONTO"){
         
-        totalTestSkill2 = diceResult2 + character2.MANOBRABILIDADE;
+                let powerResult1 = diceResult1 + character1.PODER;
 
-        await logRollResult(character1.NOME,"MANOBRABILIDADE", diceResult1,character1.MANOBRABILIDADE );
-
-        await logRollResult(character2.NOME,"MANOBRABILIDADE", diceResult2,character2.MANOBRABILIDADE );
+                let powerResult2 = diceResult2 + character2.PODER;
+            
+            }
 
 
     }
-    if(block === "CONFRONTO"){
 
-        let powerResult1 = diceResult1 + character1.PODER;
 
-        let powerResult2 = diceResult2 + character2.PODER;
-       
-    }
-
+    
     
 
 }
