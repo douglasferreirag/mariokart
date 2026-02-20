@@ -121,31 +121,39 @@ async function playRaceEngine(character1, character2){
                 await logRollResult(character1.NOME,"PODER", diceResult1,character1.PODER );
                 await logRollResult(character2.NOME,"PODER", diceResult2,character2.PODER );
 
-                // s 
+                if(powerResult1 !== powerResult2){
 
-                if(powerResult1 > powerResult2 && character2.PONTOS > 0) {
+                    let winner = powerResult1 > powerResult2 ? character1 : character2;
+                    let loser  = powerResult1 > powerResult2 ? character2 : character1;
 
-                    console.log(`${character1.NOME} venceu o confronto ! ${character2.NOME} perdeu um ponto!🐢`);
+                    console.log(`${winner.NOME} venceu o confronto!`);
 
-                    character2.PONTOS--;
+                    // Sorteia casco (-1) ou bomba (-2)
+                    let item = Math.random() < 0.5 ? "CASCO 🐢 (-1 ponto)" : "BOMBA 💣 (-2 pontos)";
+                    let damage = item.includes("-2") ? 2 : 1;
+
+                    loser.PONTOS = loser.PONTOS - damage < 0 ? 0 : loser.PONTOS - damage;
+
+                    console.log(`${loser.NOME} foi atingido por ${item}!`);
+
+                    // Turbo aleatório (+1 ponto)
+                    let turbo = Math.random() < 0.5;
+                    winner.PONTOS += turbo ? 1 : 0;
+
+                    console.log(
+                        turbo 
+                        ? `${winner.NOME} ganhou um TURBO! 🚀 (+1 ponto)`
+                        : `${winner.NOME} não ganhou turbo dessa vez.`
+                    );
+
+                } else {
+
+                    console.log("Confronto empatado! Nenhum ponto foi perdido.");
 
                 }
 
-                if(powerResult2 > powerResult1 && character1.PONTOS > 0){
-
-                     console.log(`${character2.NOME} venceu o confronto ! ${character1.NOME} perdeu um ponto!🐢`);
-
-
-                    character1.PONTOS--;
-                }
-              
-                character1.PONTOS -= powerResult2 > powerResult1 && character1.PONTOS > 0 ? 1 : 0;
-
-                console.log(
-                    powerResult1 === powerResult2 
-                    ? "Confronto empatado! Nenhum ponto foi perdido."
-                    : ""
-                );
+                totalTestSkill1 = 0;
+                totalTestSkill2 = 0;
             }
 
             // Verificando o vencedor
