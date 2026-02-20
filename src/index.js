@@ -121,9 +121,24 @@ async function playRaceEngine(character1, character2){
                 await logRollResult(character1.NOME,"PODER", diceResult1,character1.PODER );
                 await logRollResult(character2.NOME,"PODER", diceResult2,character2.PODER );
 
-                // ternário corrigido
-                character2.PONTOS -= powerResult1 > powerResult2 && character2.PONTOS > 0 ? 1 : 0;
+                // s 
 
+                if(powerResult1 > powerResult2 && character2.PONTOS > 0) {
+
+                    console.log(`${character1.NOME} venceu o confronto ! ${character2.NOME} perdeu um ponto!🐢`);
+
+                    character2.PONTOS--;
+
+                }
+
+                if(powerResult2 > powerResult1 && character1.PONTOS > 0){
+
+                     console.log(`${character2.NOME} venceu o confronto ! ${character1.NOME} perdeu um ponto!🐢`);
+
+
+                    character1.PONTOS--;
+                }
+              
                 character1.PONTOS -= powerResult2 > powerResult1 && character1.PONTOS > 0 ? 1 : 0;
 
                 console.log(
@@ -132,7 +147,7 @@ async function playRaceEngine(character1, character2){
                     : ""
                 );
             }
-            
+
             // Verificando o vencedor
 
             if(totalTestSkill1 > totalTestSkill2){
